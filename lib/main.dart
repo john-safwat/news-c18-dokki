@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:news_c18_dokki/core/providers/app_config_provider.dart';
 import 'package:news_c18_dokki/core/theme/app_colors.dart';
 import 'package:news_c18_dokki/core/theme/theme.dart';
-import 'package:news_c18_dokki/ui/home/home_screen.dart';
+import 'package:news_c18_dokki/presentation/home/home_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {
