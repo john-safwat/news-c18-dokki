@@ -10,13 +10,13 @@ class ArticlesResponse {
     if (json['articles'] != null) {
       articles = [];
       json['articles'].forEach((v) {
-        articles?.add(Articles.fromJson(v));
+        articles?.add(ArticleDTO.fromJson(v));
       });
     }
   }
   String? status;
   num? totalResults;
-  List<Articles>? articles;
+  List<ArticleDTO>? articles;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -30,10 +30,10 @@ class ArticlesResponse {
 
 }
 
-class Articles {
-  Articles({
+class ArticleDTO {
+  ArticleDTO({
       this.source, 
-      this.author, 
+      this.writer,
       this.title, 
       this.description, 
       this.url, 
@@ -41,9 +41,9 @@ class Articles {
       this.publishedAt, 
       this.content,});
 
-  Articles.fromJson(dynamic json) {
+  ArticleDTO.fromJson(dynamic json) {
     source = json['source'] != null ? Source.fromJson(json['source']) : null;
-    author = json['author'];
+    writer = json['author'];
     title = json['title'];
     description = json['description'];
     url = json['url'];
@@ -52,7 +52,7 @@ class Articles {
     content = json['content'];
   }
   Source? source;
-  String? author;
+  String? writer;
   String? title;
   String? description;
   String? url;
@@ -65,7 +65,7 @@ class Articles {
     if (source != null) {
       map['source'] = source?.toJson();
     }
-    map['author'] = author;
+    map['author'] = writer;
     map['title'] = title;
     map['description'] = description;
     map['url'] = url;

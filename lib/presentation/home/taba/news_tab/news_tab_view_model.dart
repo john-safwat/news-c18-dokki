@@ -1,15 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:news_c18_dokki/data/api/news_api_client.dart';
-import 'package:news_c18_dokki/data/models/articles_response.dart';
+import 'package:injectable/injectable.dart';
+import 'package:news_c18_dokki/core/base/base_view_model.dart';
 import 'package:news_c18_dokki/data/models/category.dart';
-import 'package:news_c18_dokki/data/models/sources_response.dart';
+import 'package:news_c18_dokki/domain/entity/article_entity.dart';
+import 'package:news_c18_dokki/domain/entity/sources_entity.dart';
+import 'package:news_c18_dokki/domain/use_case/get_articles_use_case.dart';
+import 'package:news_c18_dokki/domain/use_case/get_sources_use_case.dart';
 
-class NewsTabViewModel extends ChangeNotifier {
-  final Category category;
+@injectable
+class NewsTabViewModel extends BaseViewModel {
 
-  NewsTabViewModel(this.category);
+  final GetArticlesUseCase _getArticlesUseCase;
+  final GetSourcesUseCase _getSourcesUseCase;
 
-  List<Sources> sources = [];
+  NewsTabViewModel(this._getArticlesUseCase, this._getSourcesUseCase);
+
+
+  late Category _category;
+  set category(Category category) {
+    _category = category;
+  }
+
+  List<SourceEntity> sources = [];
   String? sourcesErrorMessage;
   bool sourcesIsLoading = false;
 
@@ -17,8 +29,8 @@ class NewsTabViewModel extends ChangeNotifier {
     sourcesIsLoading = true;
     notifyListeners();
     try {
-      var response = await NewsApiClient.instance.getSources(category.id);
-      sources = response.sources ?? [];
+      var response = await _getSourcesUseCase(_category.id);
+      sources = response;
       if (sources.isNotEmpty) loadArticles(0);
     } catch (e) {
       sourcesErrorMessage = e.toString();
@@ -28,7 +40,7 @@ class NewsTabViewModel extends ChangeNotifier {
     }
   }
 
-  List<Articles> articles = [];
+  List<ArticleEntity> articles = [];
   String? articlesErrorMessage;
   bool articlesIsLoading = false;
 
@@ -37,8 +49,8 @@ class NewsTabViewModel extends ChangeNotifier {
     articlesIsLoading = true;
     notifyListeners();
     try {
-      var response = await NewsApiClient.instance.getArticles(source.id ?? "");
-      articles = response.articles ?? [];
+      var response = await _getArticlesUseCase(source.id);
+      articles = response;
     } catch (e) {
       articlesErrorMessage = e.toString();
     } finally {

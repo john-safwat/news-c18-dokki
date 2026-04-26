@@ -8,12 +8,12 @@ class SourcesResponse {
     if (json['sources'] != null) {
       sources = [];
       json['sources'].forEach((v) {
-        sources?.add(Sources.fromJson(v));
+        sources?.add(SourceDTO.fromJson(v));
       });
     }
   }
   String? status;
-  List<Sources>? sources;
+  List<SourceDTO>? sources;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
@@ -26,8 +26,8 @@ class SourcesResponse {
 
 }
 
-class Sources {
-  Sources({
+class SourceDTO {
+  SourceDTO({
       this.id, 
       this.name, 
       this.description, 
@@ -36,7 +36,7 @@ class Sources {
       this.language, 
       this.country,});
 
-  Sources.fromJson(dynamic json) {
+  SourceDTO.fromJson(dynamic json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
